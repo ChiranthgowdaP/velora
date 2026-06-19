@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora — Fashion, Reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Rosario:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="top-strip">
+    Free Delivery on orders above ₹499 &nbsp;•&nbsp; 7 Day Easy Returns &nbsp;•&nbsp; 100% Secure Payments
+  </div>
+
+  <header class="header" id="home">
+    <div class="header-row">
+      <a href="#home" class="logo">Velora<span class="logo-dot">•</span><small>Fashion</small></a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for t-shirts, hoodies, jeans, shoes and more" />
+        <button class="search-btn" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="action-btn login-btn">
+          <span class="action-icon">👤</span>
+          <span class="action-label">Login</span>
+        </button>
+        <button class="action-btn" id="wishlistBtn">
+          <span class="action-icon">♡</span>
+          <span class="action-label">Wishlist</span>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="action-btn cart-btn" id="cartBtn">
+          <span class="action-icon">🛒</span>
+          <span class="action-label">Cart</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="category-nav" id="categoryNav">
+      <button class="cat-pill active" data-cat="all"><span>🏬</span>All</button>
+      <button class="cat-pill" data-cat="T-Shirt"><span>👕</span>T-Shirts</button>
+      <button class="cat-pill" data-cat="Hoodie"><span>🧥</span>Hoodies</button>
+      <button class="cat-pill" data-cat="Jacket"><span>🧥</span>Jackets</button>
+      <button class="cat-pill" data-cat="Jeans"><span>👖</span>Jeans</button>
+      <button class="cat-pill" data-cat="Shoes"><span>👟</span>Shoes</button>
+      <a href="#checkout" class="cat-pill cat-pill-link"><span>🧾</span>Checkout</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-banner">
+        <p class="hero-eyebrow">SEASON SALE LIVE NOW</p>
+        <h1>Style that doesn't<br>cost a fortune.</h1>
+        <p class="hero-text">Top brands, everyday prices. Shop the summer line-up with deals up to 50% off, free delivery and easy 7-day returns.</p>
+        <a href="#products" class="btn btn-cta">Shop Now →</a>
+        <div class="hero-shape s1"></div>
+        <div class="hero-shape s2"></div>
+      </div>
+
+      <div class="hero-deal-card">
+        <span class="deal-tag">DEAL OF THE DAY</span>
+        <h3>Flat 50% OFF</h3>
+        <p>On hoodies, jackets &amp; winter wear. Limited stock — while it lasts.</p>
+        <a href="#products" class="btn btn-secondary full">Grab the Deal</a>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="trust-item"><span>🚚</span><div><strong>Free Delivery</strong><small>On orders above ₹499</small></div></div>
+      <div class="trust-item"><span>🔄</span><div><strong>7-Day Returns</strong><small>No questions asked</small></div></div>
+      <div class="trust-item"><span>🔒</span><div><strong>Secure Payments</strong><small>100% protected</small></div></div>
+      <div class="trust-item"><span>🎧</span><div><strong>24/7 Support</strong><small>We're here to help</small></div></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="controls-bar">
+        <div class="results-info">
+          <h2>Trending in Fashion</h2>
+          <p id="resultsCount">Showing all products</p>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="all">All</option>
+              <option value="T-Shirt">T-Shirt</option>
+              <option value="Hoodie">Hoodie</option>
+              <option value="Jacket">Jacket</option>
+              <option value="Jeans">Jeans</option>
+              <option value="Shoes">Shoes</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortFilter">Sort By</label>
+            <select id="sortFilter">
+              <option value="default">Relevance</option>
+              <option value="low-high">Price: Low to High</option>
+              <option value="high-low">Price: High to Low</option>
+              <option value="rating">Customer Rating</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+      <div class="section-head">
+        <h2>Checkout</h2>
+        <p>Verify your details and place your order securely.</p>
+      </div>
+
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkoutForm">
+          <h3><span class="step-no">1</span> Delivery Address</h3>
+
+          <div class="form-row">
+            <input type="text" id="fullName" placeholder="Full Name" required />
+            <input type="email" id="email" placeholder="Email Address" required />
+          </div>
+
+          <div class="form-row">
+            <input type="text" id="phone" placeholder="Phone Number" required />
+            <input type="text" id="city" placeholder="City / Pincode" required />
+          </div>
+
+          <textarea id="address" placeholder="Full Address (House No, Street, Landmark)" rows="4" required></textarea>
+
+          <button type="submit" class="btn btn-place-order full">Place Order</button>
+          <p class="form-note" id="orderMessage"></p>
+        </form>
+
+        <div class="order-summary">
+          <h3 class="price-title">Price Details</h3>
+          <div id="checkoutItems"></div>
+
+          <div class="summary-line">
+            <span>Price (<span id="checkoutItemCount">0</span> items)</span>
+            <strong id="checkoutSubtotal">₹0</strong>
+          </div>
+          <div class="summary-line discount-line">
+            <span>Discount</span>
+            <strong id="checkoutDiscount">− ₹0</strong>
+          </div>
+          <div class="summary-line">
+            <span>Delivery Charges</span>
+            <strong id="shippingFee" class="free-text">Free</strong>
+          </div>
+          <div class="summary-line total">
+            <span>Total Amount</span>
+            <strong id="checkoutTotal">₹0</strong>
+          </div>
+          <p class="savings-note" id="savingsNote"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">About Velora</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">Payments</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns &amp; Refunds</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Policy</h4>
+        <a href="#">Return Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Velora</h4>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Velora Fashion. All rights reserved.</div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>My Cart</h3>
+      <button id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <a href="#checkout" class="btn btn-place-order full" id="goCheckout">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
